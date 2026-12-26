@@ -628,12 +628,13 @@ body.mode-art .below-script { display: none; }
           <option value="ch01">Ch. 1: Dead on Arrival</option>
           <option value="ch02">Ch. 2: Payment Plans</option>
           <option value="ch03" selected>Ch. 3: Second Health Bar</option>
-          <option value="ch04">Ch. 4: Out of the Marrow (Soon)</option>
+          <option value="ch04">Ch. 4: Out of the Marrow</option>
+          <option value="ch05">Ch. 5: Frontier Tab (Soon)</option>
           <option value="all">View All Chapters...</option>
         </select>
         <button type="button" id="quickTextToggle" class="btn btn-gold" title="Cycle text display mode (Shortcut: T)">Text: Manga</button>
         <span id="pageCounter" class="page-counter">Page 1 / 20</span>
-        <a href="#next-chapter" class="btn btn-primary js-next-chapter">Next Chapter →</a>
+        <a href="chapter-4.html" class="btn btn-primary js-next-chapter">Next Chapter →</a>
       </div>
     </div>
     <div class="progress-track">
@@ -1003,14 +1004,14 @@ body.mode-art .below-script { display: none; }
       <a href="chapter-2.html" class="btn">← Previous Chapter</a>
       <a href="index.html#chapters" class="btn btn-gold">All Chapters</a>
       <a href="#top" class="btn" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to Top</a>
-      <a href="#next-chapter" class="btn btn-primary js-next-chapter">Next Chapter →</a>
+      <a href="chapter-4.html" class="btn btn-primary js-next-chapter">Next Chapter →</a>
     </div>
   </section>
 
   <div id="nextChapterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nextModalTitle">
     <div class="modal-box">
-      <h3 id="nextModalTitle">Chapter 4 — Coming Soon</h3>
-      <p><strong>Out of the Marrow</strong> is next in production! Once Chapter 4 is ready, upload <code>chapter-4.html</code> to your repo.</p>
+      <h3 id="nextModalTitle">Chapter 5 — Coming Soon</h3>
+      <p><strong>Frontier Tab</strong> is next in production! Once Chapter 5 is ready, upload <code>chapter-5.html</code> to your repo.</p>
       <div class="footer-btns">
         <a href="index.html#chapters" class="btn btn-gold">All Chapters</a>
         <button type="button" class="btn btn-primary js-close-modal">Keep Reading</button>
@@ -1115,6 +1116,8 @@ body.mode-art .below-script { display: none; }
       } else if (val === "ch03") {
         window.location.href = "chapter-3.html";
       } else if (val === "ch04") {
+        window.location.href = "chapter-4.html";
+      } else if (val === "ch05") {
         openNextModal();
         chapterSelect.value = `ch0${currentChapter}`;
       } else if (val === "all") {
