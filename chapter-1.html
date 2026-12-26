@@ -627,7 +627,8 @@ body.mode-art .below-script { display: none; }
         <select id="chapterSelect" class="chapter-select" aria-label="Select Chapter">
           <option value="ch01" selected>Ch. 1: Dead on Arrival</option>
           <option value="ch02">Ch. 2: Payment Plans</option>
-          <option value="ch03">Ch. 3: The Suture (Soon)</option>
+          <option value="ch03">Ch. 3: Second Health Bar</option>
+          <option value="ch04">Ch. 4: Out of the Marrow (Soon)</option>
           <option value="all">View All Chapters...</option>
         </select>
         <button type="button" id="quickTextToggle" class="btn btn-gold" title="Cycle text display mode (Shortcut: T)">Text: Manga</button>
@@ -1008,8 +1009,8 @@ body.mode-art .below-script { display: none; }
 
   <div id="nextChapterModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="nextModalTitle">
     <div class="modal-box">
-      <h3 id="nextModalTitle">Chapter 3 — Coming Soon</h3>
-      <p><strong>The Suture</strong> is next in production! Once Chapter 3 is ready, upload <code>chapter-3.html</code> to your repo.</p>
+      <h3 id="nextModalTitle">Chapter 4 — Coming Soon</h3>
+      <p><strong>Out of the Marrow</strong> is next in production! Once Chapter 4 is ready, upload <code>chapter-4.html</code> to your repo.</p>
       <div class="footer-btns">
         <a href="index.html#chapters" class="btn btn-gold">All Chapters</a>
         <button type="button" class="btn btn-primary js-close-modal">Keep Reading</button>
@@ -1112,6 +1113,8 @@ body.mode-art .below-script { display: none; }
       } else if (val === "ch02") {
         window.location.href = "chapter-2.html";
       } else if (val === "ch03") {
+        window.location.href = "chapter-3.html";
+      } else if (val === "ch04") {
         openNextModal();
         chapterSelect.value = `ch0${currentChapter}`;
       } else if (val === "all") {
