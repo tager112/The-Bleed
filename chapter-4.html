@@ -206,6 +206,13 @@
       history.replaceState(null, "", window.location.pathname + window.location.search);
     }
     window.scrollTo(0, 0);
+    if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+    window.addEventListener('pageshow', () => {
+      if (!window.location.hash || window.location.hash === '#page-01') {
+        window.scrollTo(0, 0);
+      }
+    });
+
     pageJump.addEventListener("change", e => document.getElementById(e.target.value)?.scrollIntoView({behavior:"smooth"}));
     const gutterToggle = document.getElementById("gutterToggle");
     let showBars = true;
