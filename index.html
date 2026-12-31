@@ -6,91 +6,89 @@
   <title>The Bleed — Chapter Index</title>
   <style>
     :root {
-      --bg: #07060a;
-      --surface: #120e18;
-      --surface-2: #1a1224;
-      --border: #2e1d3d;
-      --crimson: #b82938;
-      --purple: #6c3bbd;
-      --ember: #e39538;
-      --text: #f0ecf5;
-      --muted: #a69bb3;
+      --bg: #070607;
+      --surface: #100e0c;
+      --gold: #d4a64a;
+      --gold-dim: #7a5c24;
+      --text: #f4efe6;
+      --muted: #b5aa96;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: var(--bg);
       color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding: 28px 18px 64px;
+      padding: 32px 18px 64px;
     }
-    .wrap { max-width: 860px; margin: 0 auto; }
+    .wrap { max-width: 980px; margin: 0 auto; }
     header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 16px;
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 20px 22px;
       margin-bottom: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 10px;
+      background: linear-gradient(160deg, #15110c 0%, #0b0907 100%);
+      display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px;
     }
-    h1 { font-size: 1.6rem; letter-spacing: 0.1em; text-transform: uppercase; }
-    .sub { color: var(--ember); font-family: ui-monospace, monospace; font-size: 0.85rem; }
+    h1 { font-size: 1.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .sub { color: var(--muted); font-family: ui-monospace, monospace; font-size: 0.85rem; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold-dim);
       border-radius: 10px;
-      padding: 18px;
+      overflow: hidden;
       text-decoration: none;
       color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      display: flex; flex-direction: column;
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
-    .card:hover { border-color: var(--crimson); transform: translateY(-2px); }
-    .card.featured { border-color: var(--purple); background: linear-gradient(155deg, rgba(108,59,189,0.16), var(--surface)); }
-    .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ember); font-family: ui-monospace, monospace; }
+    .card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .card.active { border-color: var(--gold); box-shadow: 0 0 0 1px rgba(212,166,74,0.35); }
+    .thumb {
+      aspect-ratio: 16 / 9;
+      background: #0b0907;
+      border-bottom: 1px solid var(--gold-dim);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold); font-family: ui-monospace, monospace; font-size: 0.85rem;
+      overflow: hidden;
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .body { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+    .tag { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--gold); font-family: ui-monospace, monospace; }
     .title { font-size: 1.1rem; font-weight: 700; }
-    .desc { font-size: 0.88rem; color: var(--muted); }
+    .desc { font-size: 0.86rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
       <h1>The Bleed</h1>
-      <span class="sub">Arc 1 &bull; The Unindexed</span>
+      <span class="sub">Arc 1 &bull; Black &amp; Gold Edition</span>
     </header>
     <div class="grid">
       <a class="card" href="chapter-1.html">
-        <span class="tag">Chapter 1</span>
-        <span class="title">Chapter 1</span>
-        <span class="desc">Opening arc entry.</span>
+        <div class="thumb"><img src="thumbs/ch01_thumb.jpg" alt="Chapter 1" onerror="this.parentElement.textContent='CH. 01 THUMB'" /></div>
+        <div class="body"><span class="tag">Chapter 1</span><span class="title">Chapter 1</span><span class="desc">Opening arc entry.</span></div>
       </a>
       <a class="card" href="chapter-2.html">
-        <span class="tag">Chapter 2</span>
-        <span class="title">Chapter 2</span>
-        <span class="desc">Continuation.</span>
+        <div class="thumb"><img src="thumbs/ch02_thumb.jpg" alt="Chapter 2" onerror="this.parentElement.textContent='CH. 02 THUMB'" /></div>
+        <div class="body"><span class="tag">Chapter 2</span><span class="title">Chapter 2</span><span class="desc">Continuation.</span></div>
       </a>
       <a class="card" href="chapter-3.html">
-        <span class="tag">Chapter 3</span>
-        <span class="title">Chapter 3</span>
-        <span class="desc">Lead-in to the basin climax.</span>
+        <div class="thumb"><img src="thumbs/ch03_thumb.jpg" alt="Chapter 3" onerror="this.parentElement.textContent='CH. 03 THUMB'" /></div>
+        <div class="body"><span class="tag">Chapter 3</span><span class="title">Chapter 3</span><span class="desc">Lead-in to the basin climax.</span></div>
       </a>
-      <a class="card featured" href="chapter-4.html">
-        <span class="tag">Chapter 4 &bull; Updated</span>
-        <span class="title">Second Health Bar</span>
-        <span class="desc">34 pages &bull; Environment kill &bull; [Ember-Sink — Passive] &bull; Integrity 74%.</span>
+      <a class="card active" href="chapter-4.html">
+        <div class="thumb"><img src="thumbs/ch04_thumb.jpg" alt="Chapter 4" onerror="this.parentElement.textContent='CH. 04 — SECOND HEALTH BAR'" /></div>
+        <div class="body"><span class="tag">Chapter 4 &bull; Updated</span><span class="title">Second Health Bar</span><span class="desc">34 pages &bull; Environment kill &bull; [Ember-Sink] &bull; Integrity 74%.</span></div>
       </a>
       <a class="card" href="chapter-5.html">
-        <span class="tag">Chapter 5</span>
-        <span class="title">Three Days in the Static</span>
-        <span class="desc">Next chapter in the Rust-Weald.</span>
+        <div class="thumb"><img src="thumbs/ch05_thumb.jpg" alt="Chapter 5" onerror="this.parentElement.textContent='CH. 05 THUMB'" /></div>
+        <div class="body"><span class="tag">Chapter 5</span><span class="title">Three Days in the Static</span><span class="desc">Next chapter in the Rust-Weald.</span></div>
       </a>
     </div>
   </div>

@@ -6,15 +6,15 @@
   <title>The Bleed — Chapter 4: Second Health Bar</title>
   <style>
     :root {
-      --bg: #07060a;
-      --surface: #120e18;
-      --surface-2: #1a1224;
-      --border: #2e1d3d;
-      --crimson: #b82938;
-      --purple: #6c3bbd;
+      --bg: #070607;
+      --surface: #100e0c;
+      --surface-2: #181410;
+      --gold: #d4a64a;
+      --gold-dim: #7a5c24;
       --ember: #e39538;
-      --text: #f0ecf5;
-      --muted: #a69bb3;
+      --crimson: #b82938;
+      --text: #f4efe6;
+      --muted: #b5aa96;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -26,49 +26,55 @@
     }
     .progress-wrap {
       position: fixed; top: 0; left: 0; width: 100%; height: 3px;
-      background: rgba(255,255,255,0.06); z-index: 60;
+      background: rgba(212,166,74,0.14); z-index: 60;
     }
     .progress-bar {
       height: 100%; width: 0%;
-      background: linear-gradient(90deg, var(--purple), var(--crimson), var(--ember));
+      background: linear-gradient(90deg, var(--gold-dim), var(--gold), var(--ember));
     }
     .topbar {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(7,6,10,0.94); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 12px 18px;
+      background: rgba(7,6,7,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--gold-dim); padding: 12px 18px;
       display: flex; flex-wrap: wrap; gap: 10px 14px;
       align-items: center; justify-content: space-between;
     }
     .brand { display: flex; align-items: baseline; gap: 10px; }
-    .brand a.home { color: var(--muted); text-decoration: none; font-size: 0.85rem; }
-    .brand a.home:hover { color: var(--text); }
-    .brand h1 { font-size: 1rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
-    .brand .ch { font-size: 0.82rem; color: var(--ember); font-weight: 700; }
+    .brand a.home { color: var(--gold); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    .brand h1 { font-size: 1rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .brand .ch { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
     .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     select, button, label.btn, a.nav-btn {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--gold-dim);
       border-radius: 6px; padding: 6px 10px; font-size: 0.82rem; cursor: pointer; text-decoration: none;
     }
-    button.active { border-color: var(--crimson); box-shadow: 0 0 0 1px rgba(184,41,56,0.45); }
+    button.active { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 1px rgba(212,166,74,0.35); }
     input[type="file"] { display: none; }
     .hero {
-      max-width: 820px; margin: 20px auto 12px; padding: 18px 20px;
-      background: linear-gradient(145deg, rgba(108,59,189,0.18), rgba(184,41,56,0.15));
-      border: 1px solid var(--border); border-radius: 10px;
+      max-width: 860px; margin: 22px auto 14px; padding: 18px 20px;
+      background: linear-gradient(160deg, #15110c 0%, #0b0907 100%);
+      border: 1px solid var(--gold); border-radius: 10px;
+      display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center;
     }
-    .hero .kicker { font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--crimson); font-weight: 700; }
-    .hero h2 { font-size: 1.4rem; margin: 4px 0 6px; }
-    .hero p { color: var(--muted); font-size: 0.92rem; }
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; font-family: ui-monospace, monospace; font-size: 0.75rem; }
-    .chip { background: var(--surface); border: 1px solid var(--border); padding: 4px 8px; border-radius: 5px; color: var(--ember); }
+    @media (max-width: 680px) { .hero { grid-template-columns: 1fr; } }
+    .thumb-frame {
+      border: 1px solid var(--gold); border-radius: 6px; overflow: hidden; background: #000;
+      aspect-ratio: 16 / 9;
+    }
+    .thumb-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero .kicker { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--gold); font-weight: 700; }
+    .hero h2 { font-size: 1.45rem; margin: 4px 0 6px; }
+    .hero p { color: var(--muted); font-size: 0.9rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: 0.74rem; }
+    .chip { background: var(--surface-2); border: 1px solid var(--gold-dim); padding: 4px 8px; border-radius: 5px; color: var(--gold); }
     .reader {
-      max-width: 820px; margin: 0 auto; padding: 8px 10px 48px;
-      display: flex; flex-direction: column; gap: 12px;
+      max-width: 860px; margin: 0 auto; padding: 8px 10px 48px;
+      display: flex; flex-direction: column; gap: 14px;
     }
     .reader.seamless { gap: 0; padding: 8px 0 48px; }
     .page-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 6px; overflow: hidden;
+      background: var(--surface); border: 1px solid var(--gold-dim);
+      border-radius: 8px; overflow: hidden;
     }
     .reader.seamless .page-card { border: none; border-radius: 0; background: var(--bg); }
     .page-card img { width: 100%; height: auto; display: block; }
@@ -76,26 +82,25 @@
       aspect-ratio: 2 / 3; display: flex; flex-direction: column; justify-content: space-between;
       padding: 28px;
       background:
-        radial-gradient(circle at 75% 22%, rgba(227,149,56,0.14), transparent 45%),
-        radial-gradient(circle at 20% 80%, rgba(108,59,189,0.22), transparent 55%),
-        linear-gradient(180deg, #0d0a12 0%, #160f1d 100%);
-      border-bottom: 1px solid #24162f;
+        radial-gradient(circle at 75% 22%, rgba(212,166,74,0.14), transparent 45%),
+        linear-gradient(180deg, #0b0907 0%, #14100b 100%);
+      border-bottom: 1px solid var(--gold-dim);
     }
     .plate-top { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--muted); letter-spacing: 0.1em; }
     .plate-mid { text-align: center; }
-    .plate-mid .num { font-size: 3rem; font-weight: 900; color: var(--crimson); letter-spacing: 0.08em; }
+    .plate-mid .num { font-size: 3rem; font-weight: 900; color: var(--gold); letter-spacing: 0.08em; }
     .plate-mid .title { font-size: 1.2rem; font-weight: 700; margin-top: 6px; }
     .plate-bot { font-family: ui-monospace, monospace; font-size: 0.8rem; color: var(--ember); text-align: center; }
     .page-meta {
-      display: flex; justify-content: space-between; gap: 10px; padding: 7px 12px;
-      background: rgba(14,11,20,0.95); font-family: ui-monospace, monospace;
+      display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px;
+      background: #0d0b09; font-family: ui-monospace, monospace;
       font-size: 0.74rem; color: var(--muted);
     }
     .reader.seamless .page-meta { display: none; }
-    .page-bar { color: var(--ember); }
+    .page-bar { color: var(--gold); }
     .chapter-footer {
-      max-width: 820px; margin: 0 auto 56px; padding: 18px 20px;
-      background: var(--surface); border: 1px solid var(--purple); border-radius: 10px;
+      max-width: 860px; margin: 0 auto 56px; padding: 18px 20px;
+      background: var(--surface); border: 1px solid var(--gold); border-radius: 10px;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
     }
   </style>
@@ -104,7 +109,7 @@
   <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
   <header class="topbar">
     <div class="brand">
-      <a class="home" href="index.html">&larr; Chapters</a>
+      <a class="home" href="index.html">&larr; Index</a>
       <h1>The Bleed</h1>
       <span class="ch">CH. 4 &mdash; SECOND HEALTH BAR</span>
     </div>
@@ -118,13 +123,18 @@
   </header>
 
   <section class="hero">
-    <div class="kicker">Arc 1 &bull; The Uncharted Deadlands (Rust-Weald)</div>
-    <h2>Chapter 4: &ldquo;Second Health Bar&rdquo;</h2>
-    <p>Standalone Chapter 4 reader. Phase-2 Drake cold open, environmental shelf collapse, and Ragnar&rsquo;s passive extraction (<strong>[Ember-Sink]</strong>).</p>
-    <div class="chips">
-      <span class="chip">VESSEL: RAGNAR (THE UNINDEXED)</span>
-      <span class="chip">END INTEGRITY: 74%</span>
-      <span class="chip">PASSIVE: [EMBER-SINK &mdash; RAW]</span>
+    <div class="thumb-frame">
+      <img id="heroThumb" src="thumbs/ch04_thumb.jpg" alt="Chapter 4 Thumbnail" onerror="this.style.display='none'" />
+    </div>
+    <div>
+      <div class="kicker">Arc 1 &bull; The Uncharted Deadlands (Rust-Weald)</div>
+      <h2>Chapter 4: &ldquo;Second Health Bar&rdquo;</h2>
+      <p>Phase-2 Drake cold open, environmental shelf collapse, and Ragnar&rsquo;s passive extraction (<strong>[Ember-Sink]</strong>).</p>
+      <div class="chips">
+        <span class="chip">VESSEL: RAGNAR (THE UNINDEXED)</span>
+        <span class="chip">INTEGRITY: 74%</span>
+        <span class="chip">PASSIVE: [EMBER-SINK]</span>
+      </div>
     </div>
   </section>
 
